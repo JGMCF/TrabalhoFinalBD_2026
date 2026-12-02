@@ -1,0 +1,56 @@
+c) Análise das Dependências Funcionais (DF) e Verificação da 3FN
+
+Relação: Evento(idEvento [PK], nome, dataInicio, dataFim)
+DFs não triviais: idEvento -> nome, dataInicio, dataFim
+Análise: Chave primária simples (sem DF parcial) e ausência de DF transitiva entre atributos não chaves. Está na 3FN.
+
+Relação: Empresa(cnpj [PK], nome, Participa)
+DFs não triviais: cnpj -> nome, Participa
+Análise: Chave primária simples (sem DF parcial) e ausência de DF transitiva entre atributos não chaves. Está na 3FN.
+
+Relação: Organizadora(cnpj [PK])
+DFs não triviais: Nenhuma (relação unária composta apenas pela PK).
+Análise: Sem atributos não chaves (sem DF parcial ou transitiva). Está na 3FN.
+
+Relação: Promotora(cnpj [PK])
+DFs não triviais: Nenhuma (relação unária composta apenas pela PK).
+Análise: Sem atributos não chaves (sem DF parcial ou transitiva). Está na 3FN.
+
+Relação: Patrocinadora(cnpj [PK], valor, estadoPatrocinio)
+DFs não triviais: cnpj -> valor, estadoPatrocinio
+Análise: Chave primária simples (sem DF parcial) e ausência de DF transitiva entre atributos não chaves. Está na 3FN.
+
+Relação: Prestadora(cnpj [PK], idResponsavel)
+DFs não triviais: cnpj -> idResponsavel (e idResponsavel -> cnpj, como chave candidata da união exclusiva)
+Análise: Chave simples e ausência de cadeia transitiva entre atributos não chaves. Está na 3FN.
+
+Relação: Pessoa(cpf [PK], nome, dataPagamento, Associada)
+DFs não triviais: cpf -> nome, dataPagamento, Associada
+Análise: Chave primária simples (sem DF parcial) e ausência de DF transitiva entre atributos não chaves. Está na 3FN.
+
+Relação: Estudante(cpf [PK])
+DFs não triviais: Nenhuma (relação unária composta apenas pela PK).
+Análise: Sem atributos não chaves (sem DF parcial ou transitiva). Está na 3FN.
+
+Relação: Profissional(cpf [PK], idResponsavel)
+DFs não triviais: cpf -> idResponsavel (e idResponsavel -> cpf, como chave candidata da união exclusiva)
+Análise: Chave simples e ausência de cadeia transitiva entre atributos não chaves. Está na 3FN.
+
+Relação: Tarefa(idTarefa [PK], descricao, valorInscricao, Compoe, Contem, Responsavel)
+DFs não triviais: idTarefa -> descricao, valorInscricao, Compoe, Contem, Responsavel
+Análise: Chave primária simples (sem DF parcial) e ausência de DF transitiva entre atributos não chaves. Está na 3FN.
+
+Relação: Inscrita(idTarefa [PK], cpf [PK])
+DFs não triviais: Nenhuma (todos os atributos compõem a chave primária).
+Análise: Chave composta sem atributos não chaves (impossibilidade de DF parcial ou transitiva). Está na 3FN.
+
+Relação: ResponsavelServico(idResponsavel [PK])
+DFs não triviais: Nenhuma (relação unária composta apenas pela PK).
+Análise: Sem atributos não chaves (sem DF parcial ou transitiva). Está na 3FN.
+
+Relação: Servico(idServico [PK], descricao, custo, estado, Responsavel, Requer)
+DFs não triviais: idServico -> descricao, custo, estado, Responsavel, Requer
+Análise: Chave primária simples (sem DF parcial) e ausência de DF transitiva entre atributos não chaves. Está na 3FN.
+
+Conclusão da Decomposição: Não há dependências funcionais parciais nem transitivas de atributos não chaves em nenhuma relação; portanto, todas as relações já se encontram na 3FN e não há processo de decomposição a ser realizado
+.
